@@ -1,0 +1,57 @@
+estudiantes = [
+    {
+        "nombre": "Juan", 
+        "materias": ["Fisica", "Calculo", "Programacion"], 
+        "notas": {"Fisica": 4.5, "Calculo": 2.8, "Programacion": 3.5}
+    },
+    {
+        "nombre": "Maria", 
+        "materias": ["Ingles", "Algebra", "Quimica"], 
+        "notas": {"Ingles": 5.0, "Algebra": 4.8, "Quimica": 4.2}
+    },
+    {
+        "nombre": "Carlos", 
+        "materias": ["Dibujo", "Circuitos", "Etica"], 
+        "notas": {"Dibujo": 2.0, "Circuitos": 1.5, "Etica": 2.5}
+    }
+]
+
+for est in estudiantes:
+    nombre = est["nombre"]
+    materias = est["materias"]
+    notas_dict = est["notas"]
+    
+    # Validar minimo 3 materias
+    if len(materias) < 3:
+        print(f"Error: {nombre} tiene pocas materias.")
+        continue
+
+    suma = 0
+    mejor = -1.0
+    peor = 6.0
+    m_mejor = ""
+    m_peor = ""
+
+    for m in materias:
+        n = notas_dict[m]
+        
+        # Validar rango 0.0 a 5.0
+        if n < 0.0 or n > 5.0:
+            print(f"Nota invalida para {nombre}")
+            break
+            
+        suma += n
+        if n > mejor: 
+            mejor = n
+            m_mejor = m
+        if n < peor: 
+            peor = n
+            m_peor = m
+    else:
+        # Esto solo corre si el 'for' de notas termino sin errores
+        promedio = suma / len(materias)
+        estado = "APRUEBA" if promedio >= 3.0 else "REPRUEBA"
+        
+        print(f"\n--- Estudiante: {nombre} ---")
+        print(f"Promedio: {promedio:.2f} ({estado})")
+        print(f"Mejor: {m_mejor} ({mejor}) | Peor: {m_peor} ({peor})")

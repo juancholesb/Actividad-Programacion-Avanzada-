@@ -1,0 +1,29 @@
+inicio = int(input("Ingrese el número de inicio: "))
+iteraciones = int(input("Ingrese el número de iteraciones: "))
+
+
+if iteraciones < 0:
+    print("Error: el número de iteraciones no puede ser negativo")
+else:
+
+    lista = []
+
+    a = 0
+    b = 1
+
+    contador = 0
+
+    while contador < iteraciones:
+        lista.append(b)
+
+        siguiente = a + b
+        a = b
+        b = siguiente
+
+        contador = contador + 1
+
+    print("Lista generada:", lista)
+    print("Cantidad de términos:", len(lista))
+
+    if len(lista) > 0:
+        print("Último valor:", lista[-1])
